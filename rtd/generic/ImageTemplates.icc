@@ -97,15 +97,15 @@ inline DATA_TYPE CLASS_NAME::getVal(DATA_TYPE* p, int idx)
 	    return ((DATA_TYPE)NTOH(*(p + idx)) -
 		    (DATA_TYPE)((DATA_TYPE)(*((DATA_TYPE*)ImageData::biasInfo_->ptr + idx))));
 
-	register biasINFO* bias = ImageData::biasInfo_;
-	register int x = idx % width_ + startX_;
-	register int y = idx / width_ + startY_;
+	biasINFO* bias = ImageData::biasInfo_;
+	int x = idx % width_ + startX_;
+	int y = idx / width_ + startY_;
 
 	// if pixel is not within the boundary of the bias image return pixel value
 	if (x < 0 || x >= bias->width || y < 0 || y >= bias->height)
 	    return NTOH(*(p + idx));
 
-	register int biasIdx = y * bias->width + x;
+	int biasIdx = y * bias->width + x;
 
 	switch (bias->type) {
 	case BYTE_IMAGE:
@@ -130,15 +130,15 @@ inline DATA_TYPE CLASS_NAME::getVal(DATA_TYPE* p, int idx)
 
     else {
 
-	register biasINFO* bias = ImageData::biasInfo_;
-	register int x = idx % width_ + startX_;
-	register int y = idx / width_ + startY_;
+	biasINFO* bias = ImageData::biasInfo_;
+	int x = idx % width_ + startX_;
+	int y = idx / width_ + startY_;
 
 	// if pixel is not within the boundary of the bias image return pixel value
 	if (x < 0 || x >= bias->width || y < 0 || y >= bias->height)
 	    return NTOH(*(p + idx));
 
-	register int biasIdx = y * bias->width + x;
+	int biasIdx = y * bias->width + x;
 
 	switch (bias->type) {
 	case BYTE_IMAGE:
@@ -175,7 +175,7 @@ void CLASS_NAME::getMinMax()
 {
     DATA_TYPE* rawImage = (DATA_TYPE*)image_.dataPtr();
     int p;
-    register DATA_TYPE  value;
+    DATA_TYPE  value;
 
     initGetVal();  // init flag for speeding up bias subtraction
 
@@ -535,16 +535,16 @@ void CLASS_NAME::rawToXImage(int x0, int y0, int x1, int y1,
     //	printf("%s: rawToXImage: %d,%d  %d,%d +(%d,%d), flip: %d,%d, rotate: %d\n",
     //	       name_, x0, y0, x1, y1, dest_x, dest_y, flipX_, flipY_, rotate_);
 
-    register int i, j;
+    int i, j;
 
     // row/col increments
-    register int src_x_inc, src_y_inc;
-    register int dest_x_inc, dest_y_inc;
+    int src_x_inc, src_y_inc;
+    int dest_x_inc, dest_y_inc;
 
     // source/dest images
-    register DATA_TYPE* rawImage = (DATA_TYPE*)image_.dataPtr();
-    register int src;
-    register BYTE* dest = xImageData_;
+    DATA_TYPE* rawImage = (DATA_TYPE*)image_.dataPtr();
+    int src;
+    BYTE* dest = xImageData_;
 
     initGetVal();  // init flag for speeding up bias subtraction
 
@@ -605,8 +605,8 @@ void CLASS_NAME::rawToXImage(int x0, int y0, int x1, int y1,
     else {
 	//  XImage has depth greater than a byte, need to take care with
 	//  these (byte swapping etc. to server format)
-	register int k = dest_x;
-	register int l = dest_y;
+	int k = dest_x;
+	int l = dest_y;
 	for (i=y0; i<=y1; i++) {
 	    for (j=x0; j<=x1; j++) {
 		if ( rotate_ ) {
@@ -637,20 +637,20 @@ void CLASS_NAME::rawToXImage(int x0, int y0, int x1, int y1,
 void CLASS_NAME::grow(int x0, int y0, int x1, int y1,
 		      int dest_x, int dest_y)
 {
-    register BYTE *p, *q;
-    register BYTE c;
-    register int i, j, n, m;
-    register int xs = xScale_, ys = yScale_;
+    BYTE *p, *q;
+    BYTE c;
+    int i, j, n, m;
+    int xs = xScale_, ys = yScale_;
 
     // row/col increments
-    register int src_x_inc, src_y_inc;
-    register int dest_x_inc, dest_y_inc;
+    int src_x_inc, src_y_inc;
+    int dest_x_inc, dest_y_inc;
 
     // source/dest images
-    register DATA_TYPE* rawImage = (DATA_TYPE*)image_.dataPtr();
-    register int src;
-    register BYTE* dest = xImageData_;
-    register BYTE* end = xImageData_ + xImageSize_;
+    DATA_TYPE* rawImage = (DATA_TYPE*)image_.dataPtr();
+    int src;
+    BYTE* dest = xImageData_;
+    BYTE* end = xImageData_ + xImageSize_;
 
     initGetVal();  // init flag for speeding up bias subtraction
 
@@ -776,20 +776,20 @@ void CLASS_NAME::grow(int x0, int y0, int x1, int y1,
 void CLASS_NAME::growAndShrink(int x0, int y0, int x1, int y1,
                                int dest_x, int dest_y)
 {
-    register int i, j, n, m;
-    register int xs = xScale_, ys = yScale_;
-    register int rxs = xScale_, rys = yScale_;
+    int i, j, n, m;
+    int xs = xScale_, ys = yScale_;
+    int rxs = xScale_, rys = yScale_;
 
     //  One of these is negative, the other not. 
     if ( xs < 0 ) xs = 1;
     if ( ys < 0 ) ys = 1;
 
     // row/col increments
-    register int src_x_inc, src_y_inc;
+    int src_x_inc, src_y_inc;
 
     // source/dest images
-    register DATA_TYPE* rawImage = (DATA_TYPE*)image_.dataPtr();
-    register int src;
+    DATA_TYPE* rawImage = (DATA_TYPE*)image_.dataPtr();
+    int src;
 
     initGetVal();  // init flag for speeding up bias subtraction
 

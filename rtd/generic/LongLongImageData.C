@@ -28,7 +28,7 @@ using namespace std;
  */
 short LongLongImageData::convertToShort(FITS_LONGLONG l) 
 {
-    register FITS_LONGLONG v = l + bias_;
+    FITS_LONGLONG v = l + bias_;
     short s;
 
     //  If have blank pixels then test for this as cannot deal with

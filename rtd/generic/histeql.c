@@ -161,11 +161,11 @@ static void unmark_peak_links ( subrange, nlevels )
  * Called by:	histogram_equalize() in HistEqual.c
  */
 static int count_nonzero_histogram_entries ( histogram, pmin, pmax )
-     register int *histogram;
+     int *histogram;
      int pmin;
-     register int pmax;
+     int pmax;
 {
-  register int i, npix;
+  int i, npix;
 
   npix = 0;
   for( i = pmin; i <= pmax; i++ ) {
