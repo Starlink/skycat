@@ -68,7 +68,7 @@ static int  bits_to_go;		/* Number of bits still in buffer	 */
  *  Static function prototypes.
  */
 
-static	int	decode( );
+static int decode (pfi char_in, pfi char_out, int **a, int *nx, int *ny, int *scale, char **format);
 static	int	dodecode( pfi, int *, int, int, byte * ); 
 static	int	fitspass( pfi, boolean, pfi );
 static	int	makefits( pfi, int, int, int, char * );
@@ -533,10 +533,10 @@ int		h_uncomp
 )
 {
     /* static int	decode(); */
-    int		h_put_data();
-    void	hinv();
+    int h_put_data (pfi char_out, int *a, int nx, int ny, char *format);
+    void hinv (int *a, int nx, int ny, int smooth, int scale);
     /* void	pr_format_message(); */
-    void	undigitize();
+    void undigitize (int *a, int nx, int ny, int scale);
 
     int		*a;		/* Pointer to the image array.		*/
     int		nx;		/* Size in x axis.			*/

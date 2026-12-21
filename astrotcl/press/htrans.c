@@ -6,7 +6,7 @@
 #include <math.h>
 #include <stdlib.h>
 
-static void shuffle();
+static void shuffle (int *a, int n, int n2, int *tmp);
 
 extern void 
 htrans(a,nx,ny)

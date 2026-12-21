@@ -299,7 +299,7 @@ int rtdRemoteConnect(int pid, char* host, int port)
 /*
  * disconnect from the Rtd display
  */
-void rtdRemoteDisconnect()
+void rtdRemoteDisconnect(void)
 {
     if (info.socket != -1) {
 	close(info.socket);
@@ -330,7 +330,7 @@ RtdRemoteErrorHandler rtdRemoteSetErrorHandler(RtdRemoteErrorHandler errhandler)
  * Return the text of the most recent error message.
  * 
  */
-char* rtdRemoteGetError()
+char* rtdRemoteGetError(void)
 {
     return info.errmsg;
 }

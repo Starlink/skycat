@@ -147,28 +147,27 @@
 #define LEN_PIXHDR	1024
 #define LEN_FITSHDR	11520
 
-int check_immagic();
-int irafgeti4();
-float irafgetr4();
-char *irafgetc2();
-char *irafgetc();
-char *iraf2str();
-static char *same_path();
-static void irafputr4();
-static void irafputi4();
-static void irafputc2();
-static void irafputc();
-static void str2iraf();
+int irafgeti4 (char *irafheader, int offset);
+float irafgetr4 (char *irafheader, int offset);
+char *irafgetc2 (char *irafheader, int offset, int nc);
+char *irafgetc (char *irafheader, int offset, int nc);
+char *iraf2str (char *irafstring, int nchar);
+static char *same_path (char *pixname, char *hdrname);
+static void irafputr4 (char *irafheader, int offset, float rnum);
+static void irafputi4 (char *irafheader, int offset, int inum);
+static void irafputc2 (char *string, char *irafheader, int offset, int nc);
+static void irafputc (char *string, char *irafheader, int offset, int nc);
+static void str2iraf (char *string, char *irafstring, int nchar);
 static int headswap=-1;	/* =1 to swap data bytes of foreign IRAF file */
-static void irafswap();
-static void irafswap2();
-static void irafswap4();
-static void irafswap8();
-int head_version ();
-int pix_version ();
-int irafncmp ();
-static int machswap();
-static int irafsize();
+static void irafswap (int bitpix, char *string, int nbytes);
+static void irafswap2 (char *string, int nbytes);
+static void irafswap4 (char *string, int nbytes);
+static void irafswap8 (char *string, int nbytes);
+int head_version (char *irafheader);
+int pix_version (char *irafheader);
+int irafncmp (char *irafheader, char *teststring, int nc);
+static int machswap (void);
+static int irafsize (FILE *diskfile);
 
 #define SECONDS_1970_TO_1980    315532800L
 
@@ -1535,11 +1534,10 @@ int	inum;		/* Number to put into header */
 /* IRAFPUTR4 -- Insert 4-byte real number into arbitrary part of IRAF header */
 
 static void
-irafputr4 (irafheader, offset, rnum)
-
-char	*irafheader;	/* IRAF image header */
-int	offset;		/* Number of bytes to skip before number */
-float	rnum;		/* Number to put into header */
+irafputr4 (
+char	*irafheader,	/* IRAF image header */
+int	offset,		/* Number of bytes to skip before number */
+float	rnum)		/* Number to put into header */
 
 {
     char *cn, *chead;

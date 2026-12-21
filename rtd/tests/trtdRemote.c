@@ -11,6 +11,7 @@
 
 #include <stdlib.h>
 #include <stdio.h>
+#include <string.h>
 #include <sys/types.h>
 #include <sys/ipc.h>
 #include <sys/shm.h>
@@ -108,7 +109,7 @@ static void test_shm(int data_id, int header_id)
 }
 
 
-main()
+int main(void)
 {
     char* result;
     int status, data_id, header_id;

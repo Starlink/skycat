@@ -151,8 +151,8 @@ static int	put_raw
     boolean	swap 
 )
 {
-    void	h_swap_bytes();
-    boolean	test_swap();
+    void h_swap_bytes (byte *a, int n);
+    boolean test_swap (void);
 
     int		i;
     int		j;
@@ -209,7 +209,7 @@ static int	put_raw
 
 	if ( tswap ) 
 	{
-	    h_swap_bytes( sa, ny * sizeof( short ) );
+	    h_swap_bytes( (byte *) sa, ny * sizeof( short ) );
 	}
 	PR_CHECK( char_out( sa, ny * sizeof( short ) ) );
     }
@@ -253,8 +253,6 @@ static int	put_fits
     int		ny 
 )
 {
-    void	pr_foramt_message();
-
     int		n;
     short	*sa;
     int		status;

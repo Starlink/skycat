@@ -888,8 +888,8 @@ static int	get_raw
     int		swap
 )
 {
-    boolean	test_swap();
-    void	h_swap_bytes();
+    boolean test_swap (void);
+    void h_swap_bytes (byte *a, int n);
     /* void	pr_format_message(); */
 
     int         i;
@@ -941,7 +941,7 @@ static int	get_raw
 
 	if (tswap)
 	{
-	    h_swap_bytes(sa, ny * sizeof(short));
+	    h_swap_bytes((byte *) sa, ny * sizeof(short));
 	}
 
 
@@ -989,10 +989,10 @@ int		h_comp
     pfi		char_out
 )
 {
-    void	digitize();
+    void digitize (int *a, int nx, int ny, int scale);
     /* int		encode(); */
     /* int		get_data(); */
-    void	htrans();
+    void htrans (int *a, int nx, int ny);
     /* void	pr_format_message(); */
 
     int		*a;			/* Image array.			*/

@@ -18,7 +18,9 @@ static char SccsId[] = "%W%  %G%";
 #include <stdio.h>
 #include "histeq.h"		/* define SubrangeLink */
 
-static int excess_zgroup(), excess_nzgroup(), range_zgroup();
+static int excess_zgroup (SubrangeLink *subrange, int *excess, int *range, int average);
+static int excess_nzgroup (SubrangeLink *subrange, int *excess, int average);
+static int range_zgroup (SubrangeLink *subrange, int *excess, int *range, int average);
 
 /*
  * Subroutine:	distribute_levels

@@ -47,11 +47,11 @@
 #include <stdlib.h>
 #endif
 
-static void wcseq();
-static void wcseqm();
-static void wcsioset();
-void wcsrotset();
-char wcschar();
+static void wcseq (const char *hstring, struct WorldCoor *wcs);
+static void wcseqm (char *hstring, struct WorldCoor *wcs, char *mchar);
+static void wcsioset (struct WorldCoor *wcs);
+void wcsrotset (struct WorldCoor *wcs);
+char wcschar (const char *hstring, const char *name);
 
 /* set up a WCS structure from a FITS image header lhstring bytes long 
  * for a specified WCS name */
@@ -100,7 +100,8 @@ const char *hstring;	/* character string containing FITS header information
 const char *name;		/* Name of WCS conversion to be matched
 			   (case-independent) */
 {
-    char *upname, *uppercase();
+    char *upname;
+    char *uppercase (char *string);
     char cwcs, charwcs;
     int iwcs;
     char keyword[12];
@@ -243,9 +244,9 @@ char *wchar;		/* Suffix character for one of multiple WCS */
     int nax;
     int twod;
     int iszpx = 0;
-    extern int tnxinit();
-    extern int platepos();
-    extern int dsspos();
+    extern int tnxinit (const char *header, struct WorldCoor *wcs);
+    extern int platepos (double xpix, double ypix, struct WorldCoor *wcs, double *xpos, double *ypos);
+    extern int dsspos (double xpix, double ypix, struct WorldCoor *wcs, double *xpos, double *ypos);
 
     wcs = (struct WorldCoor *) calloc (1, sizeof(struct WorldCoor));
 

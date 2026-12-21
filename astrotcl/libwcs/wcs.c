@@ -89,8 +89,8 @@
 
 static char wcserrmsg[80];
 static char wcsfile[256]={""};
-static void wcslibrot();
-void wcsrotset();
+static void wcslibrot (struct WorldCoor *wcs);
+void wcsrotset (struct WorldCoor *wcs);
 static int wcsproj0 = 0;
 static int izpix = 0;
 static double zpix = 0.0;
@@ -2052,7 +2052,7 @@ double	*xpos,*ypos;	/* RA and Dec in degrees (returned) */
 {
     double	xpi, ypi, xp, yp;
     double	eqin, eqout;
-    int wcspos();
+    int wcspos (double xpix, double ypix, struct WorldCoor *wcs, double *xpos, double *ypos);
 
     if (nowcs (wcs))
 	return;
@@ -2170,7 +2170,7 @@ int	*offscl;	/* 0 if within bounds, else off scale */
     double xp, yp, xpi, ypi;
     double eqin, eqout;
     int sysin;
-    int wcspix();
+    int wcspix (double xpos, double ypos, struct WorldCoor *wcs, double *xpix, double *ypix);
 
     if (nowcs (wcs))
 	return;
@@ -2276,7 +2276,7 @@ double  *ypos;           /* y (dec) coordinate (deg) */
 {
     int offscl;
     int i;
-    int wcsrev();
+    int wcsrev (const char (*ctype)[9], struct wcsprm *wcs, const double *pixcrd, struct linprm *lin, double *imgcrd, struct prjprm *prj, double *phi, double *theta, const double *crval, struct celprm *cel, double *world);
     double wcscrd[4], imgcrd[4], pixcrd[4];
     double phi, theta;
     
@@ -2316,7 +2316,7 @@ double  *ypix;          /* y pixel number  (dec or lat without rotation) */
 
 {
     int offscl;
-    int wcsfwd();
+    int wcsfwd (const char (*ctype)[9], struct wcsprm *wcs, const double *world, const double *crval, struct celprm *cel, double *phi, double *theta, struct prjprm *prj, double *imgcrd, struct linprm *lin, double *pixcrd);
     double wcscrd[4], imgcrd[4], pixcrd[4];
     double phi, theta;
 

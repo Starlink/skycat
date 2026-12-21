@@ -39,7 +39,7 @@ typedef	int		boolean;
 
 typedef	unsigned char	byte;
 typedef boolean		(*pfb)();
-typedef int		(*pfi)();
+typedef int		(*pfi)(void *, int);	/* Read or write a buffer */
 typedef float		(*pff)();
 typedef void		(*pfv)();
 typedef void		*pointer;

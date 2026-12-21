@@ -24,7 +24,7 @@ typedef void (*RtdRemoteErrorHandler)(char* message);
 int rtdRemoteConnect(int pid, char* host, int port);
 
 /* disconnect from remote Rtd */
-void rtdRemoteDisconnect();
+void rtdRemoteDisconnect(void);
 
 /* read the given socket to get the result */
 int rtdRemoteGetResult(int socket, char** result);
@@ -39,6 +39,6 @@ int rtdRemoteSend(char* cmd, char** result);
 RtdRemoteErrorHandler rtdRemoteSetErrorHandler(RtdRemoteErrorHandler);
 
 /* return the text of the last error message */
-char* rtdRemoteGetError();
+char* rtdRemoteGetError(void);
 
 #endif /*  _rtdRemote_h_ */

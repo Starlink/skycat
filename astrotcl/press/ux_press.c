@@ -48,8 +48,8 @@
 #include "ux_press.h"
 
 static long		bytes_out;
-static int		(*g_char_in)();
-static int		(*g_char_out)();
+static pfi		g_char_in;
+static pfi		g_char_out;
 static count_int	checkpoint;
 static int 		clear_flg;
 static unsigned short 	codetab [HSIZE];

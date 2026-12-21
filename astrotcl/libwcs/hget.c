@@ -78,7 +78,7 @@
 static int use_saolib=0;
 #endif
 
-char *hgetc ();
+char *hgetc (const char *hstring, const char *keyword0);
 
 static char val[VLENGTH+1];
 static int multiline = 0;

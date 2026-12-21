@@ -20,8 +20,9 @@ static char SccsId[] = "%W%  %G%";
 #include <stdio.h>
 #include "histeq.h"		/* define SubrangeLink */
 
-static int count_nonzero_histogram_entries(), rescan_histogram();
-static void unmark_peak_links();
+static int count_nonzero_histogram_entries (int *histogram, int pmin, int pmax);
+static int rescan_histogram (SubrangeLink *subrange, int *histogram, int *pixel_area, int *map_levels, int *average_area);
+static void unmark_peak_links (SubrangeLink *subrange, int nlevels);
 
 /*
  * Subroutine:	histogram_equalize
@@ -44,9 +45,11 @@ void histogram_equalize ( scalemap, histogram, area, pmin, pmax,
   int map_levels;
   int nz_entries;		/* l: non-zero entries in histogram */
   int empties;			/* l: subranges with no alloted levels */
-  char *calloc_errchk();
-  int distribute_levels();
-  void generate_scalemap(), scan_histogram_for_peaks(), resolve_zeroes();
+  char *calloc_errchk (int count, unsigned int size, char *errmess);
+  int distribute_levels (SubrangeLink *linklist, int pixel_area, int color_levels, int pmin, int pmax, int ncolor);
+  void generate_scalemap (int *hist, SubrangeLink *subrange, unsigned long *scalemap, unsigned long *pixels);
+  void scan_histogram_for_peaks (SubrangeLink *subrange, int *histogram, int *pixel_area, int *map_levels, int *average);
+  void resolve_zeroes (SubrangeLink *PriorLink, int zeroes);
 
   /* initialize link list */
   linklist = (SubrangeLink *)calloc_errchk(10, sizeof(int), "HElink");
@@ -105,7 +108,7 @@ static int rescan_histogram ( subrange, histogram,
      int *average_area;
 {
   int process;
-  void scan_histogram_for_peaks();
+  void scan_histogram_for_peaks (SubrangeLink *subrange, int *histogram, int *pixel_area, int *map_levels, int *average);
 
   process = 0;
   while( subrange != 0 ) {

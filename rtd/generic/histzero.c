@@ -18,7 +18,7 @@ static char SccsId[] = "%W%  %G%";
 #include <stdlib.h>
 #include "histeq.h"		/* define SubrangeLink */
 
-static void merge_links();
+static void merge_links (SubrangeLink *subrange);
 
 /*
  * Subroutine:	resolve_zeroes

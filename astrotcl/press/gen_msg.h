@@ -43,6 +43,6 @@ typedef struct	msg
     char	*m_format;
 } MSG;
 
-extern	void	msg_append();
-extern	void	msg_clear();
+extern	void	msg_append(char *msg1, char *msg2);
+extern	void	msg_clear(char *msg);
 extern	void	msg_format(char	*buffer, char *prefix, int num_msgs, MSG *msgs, int status, ...);

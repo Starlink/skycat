@@ -48,7 +48,7 @@ static int RtdImageToPostscript( Tcl_Interp *interp, Tk_Canvas canvas,
                                  Tk_Item *itemPtr, int prepass );
 
 /* Private function we add to Tk. */
-Tk_ItemType *getTkImageType();
+Tk_ItemType *getTkImageType(void);
 
  
 /*

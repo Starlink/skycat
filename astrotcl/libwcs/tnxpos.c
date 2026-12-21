@@ -47,10 +47,10 @@
 
 #define	max_niter	500
 #define	SZ_ATSTRING	2000
-static void wf_gsclose();
-static void wf_gsb1pol();
-static void wf_gsb1leg();
-static void wf_gsb1cheb();
+static void wf_gsclose (struct IRAFsurface *sf);
+static void wf_gsb1pol (double x, int order, double *basis);
+static void wf_gsb1leg (double x, int order, double k1, double k2, double *basis);
+static void wf_gsb1cheb (double x, int order, double k1, double k2, double *basis);
 
 /* tnxinit -- initialize the gnomonic forward or inverse transform.
  * initialization for this transformation consists of, determining which
@@ -75,9 +75,9 @@ tnxinit (header, wcs)
 const char *header;	/* FITS header */
 struct WorldCoor *wcs;	/* pointer to WCS structure */
 {
-    struct IRAFsurface *wf_gsopen();
+    struct IRAFsurface *wf_gsopen (char *astr);
     char *str1, *str2, *lngstr, *latstr;
-    extern void wcsrotset();
+    extern void wcsrotset (struct WorldCoor *wcs);
 
     /* allocate space for the attribute strings */
     str1 = malloc (SZ_ATSTRING);
@@ -166,7 +166,7 @@ double	*xpos, *ypos;	/*o world coordinates (ra, dec) */
     double x, y, r, phi, theta, costhe, sinthe, dphi, cosphi, sinphi, dlng, z;
     double colatp, coslatp, sinlatp, longp;
     double xs, ys, ra, dec;
-    double wf_gseval();
+    double wf_gseval (struct IRAFsurface *sf, double x, double y);
 
     /* Convert from pixels to image coordinates */
     xpix = xpix - wcs->crpix[0];
@@ -311,7 +311,8 @@ double	*xpix, *ypix;	/*o physical coordinates (x, y) */
     double s, r, dphi, z, dpi, dhalfpi, twopi, tx;
     double xm, ym, f, fx, fy, g, gx, gy, denom, dx, dy;
     double colatp, coslatp, sinlatp, longp, sphtol;
-    double wf_gseval(), wf_gsder();
+    double wf_gseval (struct IRAFsurface *sf, double x, double y);
+    double wf_gsder (struct IRAFsurface *sf1, double x, double y, int nxd, int nyd);
 
     /* get the axis numbers */
     if (wcs->coorflip) {
@@ -556,7 +557,7 @@ char    *astr;		/* the input mwcs attribute string */
     int npar, szcoeff;
     double *coeff;
     struct IRAFsurface *gs;
-    struct IRAFsurface *wf_gsrestore();
+    struct IRAFsurface *wf_gsrestore (double *fit);
 
     if (astr[1] == 0)
 	return (NULL);
@@ -731,7 +732,7 @@ int	nxd, nyd;	/* order of the derivatives in x and y */
     struct IRAFsurface *sf2 = 0;
     double *ptr1, *ptr2;
     double zfit, norm;
-    double wf_gseval();
+    double wf_gseval (struct IRAFsurface *sf, double x, double y);
 
     if (sf1 == NULL)
 	return (0.0);
@@ -1115,7 +1116,7 @@ double	*coeff;		/* Plate fit coefficients */
 
 {
     double *ycoeff;
-    struct IRAFsurface *wf_gspset ();
+    struct IRAFsurface *wf_gspset (int xorder, int yorder, int xterms, double *coeff);
 
     wcs->prjcode = WCS_TNX;
 

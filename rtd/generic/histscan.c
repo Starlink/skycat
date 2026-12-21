@@ -16,8 +16,8 @@ static char SccsId[] = "%W%  %G%";
 
 #include "histeq.h"
 
-static SubrangeLink *get_new_subrange_record();
-static void fill_subrange_record();
+static SubrangeLink *get_new_subrange_record (SubrangeLink *old_link);
+static void fill_subrange_record (SubrangeLink *link, int low, int high, int range, int nz_entries, int pixel_area, int max_entry);
 
 /*
  * Subroutine:	scan_histogram_for_peaks
@@ -103,7 +103,7 @@ static SubrangeLink *get_new_subrange_record ( old_link )
      SubrangeLink *old_link;
 {
   SubrangeLink *new_link;
-  char *calloc_errchk();
+  char *calloc_errchk (int count, unsigned int size, char *errmess);
 
   /* create new record for histogram link list */
   new_link = (SubrangeLink *)

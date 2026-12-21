@@ -89,7 +89,10 @@ float      *sdev;
 
 {
 int      n, err, nbg;
-int      iqebgv(), iqemnt(), iqesec(), iqefit();
+int iqebgv (float *pfm, float *pwm, int mx, int my, float *bgm, float *bgs, int *nbg);
+int iqemnt (float *pfm, float *pwm, int mx, int my, float bgv, float bgs, float *amm);
+int iqesec (float *pfm, float *pwm, int mx, int my, float bgv, float *est, float *sec);
+int iqefit (float *pfm, float *pwm, int mx, int my, float bgv, float *est, float *ap, float *cm);
 float    bgv, bgs, s2f, r2d;
 float    ap[6], cv[6], est[6], sec[6];
 
@@ -275,7 +278,7 @@ pw0 = pw1 = pw2 = pw3 = pws0 = pws1 = pws2 = pws3 = (float *) 0;
 
 */
 
-int iqemnt(pfm, pwm, mx, my, bgv, bgs, amm)
+int iqemnt(float *pfm, float *pwm, int mx, int my, float bgv, float bgs, float *amm)
 /*++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 .PURPOSE   Find center of object and do simple moment analysis
 .COMMEMTS  The parameter array 'amm' is as follows:
@@ -285,18 +288,11 @@ int iqemnt(pfm, pwm, mx, my, bgv, bgs, amm)
               amm[5] = angle of major axis
 .RETURN    status,  0: OK,  -1: mean<0.0
 ------------------------------------------------------------------------*/
-float      *pfm;
-float      *pwm;
-int        mx;
-int        my;
-float      bgv;
-float      bgs;
-float      *amm;
 {
 int      n, nx, ny, nt, nxc, nyc, ioff;
 int      ndx=0, ndy=0;
 int      k, ki, ks, kn, psize;
-int      estm9p();
+int estm9p (float *pfm, float *pwm, int mx, int my, int nx, int ny, float *rm, float *dx, float *dy);
 
 float    av, dx, dy;
 float    *pf, *pw;
@@ -592,7 +588,7 @@ return 0;
 
 */
 
-int iqesec(pfm, pwm, mx, my, bgv, est, sec)
+int iqesec(float *pfm, float *pwm, int mx, int my, float bgv, float *est, float *sec)
 /*++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 .PURPOSE   Perform a sector analysis of object. Estimates for center and
            size are given in 'est' which is used for bootstrap.
@@ -603,13 +599,6 @@ int iqesec(pfm, pwm, mx, my, bgv, est, sec)
               sec[5] = angle of major axis
 .RETURN    status, 0:OK, -1: no buffer,
 ------------------------------------------------------------------------*/
-float      *pfm;
-float      *pwm;
-int        mx;
-int        my;
-float      bgv;
-float      *est;
-float      *sec;
 {
 int      n, k, ki, ks, kn, nxc, nyc, ioff, idx;
 int      ns[8], psize;
@@ -686,7 +675,7 @@ double    r, rl, rh, sb[8], a1r, a1i, a2r, a2i;
 
 */
 
-int iqefit(pfm, pwm, mx, my, bgv, est, ap, cm)
+int iqefit(float *pfm, float *pwm, int mx, int my, float bgv, float *est, float *ap, float *cm)
 /*++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 .PURPOSE   Fit 2D Gaussian function to PSF
 .COMMEMTS  The parameter arrays 'est' and 'ap' are as follows
@@ -696,17 +685,9 @@ int iqefit(pfm, pwm, mx, my, bgv, est, ap, cm)
               ap[5] = angle of major axis
 .RETURN    no. of iterations, <0: error, -10: no buffer
 ------------------------------------------------------------------------*/
-float      *pfm;
-float      *pwm;
-int        mx;
-int        my;
-float      bgv;
-float      *est;
-float      *ap;
-float      *cm;
 {
 int      n, ix, iy, nx, ny, nxs, nys, psize;
-int      g2efit();
+int g2efit (float *val, float *wght, int nx, int ny, float *ap, float *cv, double *pchi);
 float    *pfb, *pwb, *pf, *pw, *pfmo;
 double   chi;
 

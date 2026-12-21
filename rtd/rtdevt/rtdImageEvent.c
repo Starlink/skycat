@@ -211,7 +211,6 @@ int rtdInitImageEvt(char              *requestor,
     int s;                          /* connected socket descriptor */
     struct hostent *hp;             /* pointer to host info for remote host */
     struct servent *sp;             /* pointer to service information */
-    char *ctime();                  /* declare time formatting routine */
     
     struct sockaddr_in rtdClientAddr;  /* for local socket address */
     struct sockaddr_in rtdServerAddr;  /* for peer socket address */

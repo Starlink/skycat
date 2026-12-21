@@ -10,8 +10,8 @@
 #include <math.h>
 #include <stdlib.h>
 
-static void unshuffle();
-extern void hsmooth();
+static void unshuffle (int *a, int n, int n2, int *tmp);
+extern void hsmooth (int *a, int nxtop, int nytop, int ny, int scale);
 
 extern void 
 hinv(a,nx,ny,smooth,scale)

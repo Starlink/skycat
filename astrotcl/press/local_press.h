@@ -116,10 +116,10 @@ extern	void	pr_format_message( int, ... );
 extern	int	press( pfi, pfi, char *);
 extern	int	unpress( pfi, pfi, char * );
 
-extern	int	press_buffer_in( byte *, int );
-extern	int	press_buffer_out( byte *, int );
-extern	int	press_file_in( byte *, int );
-extern	int	press_file_out( byte *, int );
+extern	int	press_buffer_in( void *, int );
+extern	int	press_buffer_out( void *, int );
+extern	int	press_file_in( void *, int );
+extern	int	press_file_out( void *, int );
 
 extern	int	ulda_uncomp( pfi, pfi );
 

@@ -21,10 +21,11 @@ static char SccsId[] = "%W%  %G%";
 #include "histeq.h"		/* define SubrangeLink, List */
 
 
-static void make_subrange_scalemap();
-static void make_gapped_list(), list_to_map();
-static int first_shortlist_pass();
-static void add_level_to_short_list();
+static void make_subrange_scalemap (int *histogram, SubrangeLink *subrange, unsigned long *scalemap, int baselevel, unsigned long *pixels);
+static void make_gapped_list (int *histogram, SubrangeList *list, int low, int high, int levels);
+static void list_to_map (unsigned long *scalemap, SubrangeList *histlist, int baselevel, int levels, unsigned long *pixels);
+static int first_shortlist_pass (int *histogram, SubrangeList *list, int low_entry, int high_entry, int levels, int *max_range, int *range_j);
+static void add_level_to_short_list (SubrangeList *list, int top, int *max_range, int *range_j);
 
 
 /*
@@ -74,8 +75,8 @@ static void
   int i, color_levels;
   SubrangeList *list;
   unsigned long dispval;
-  char *calloc_errchk();
-  void make_equalized_list();
+  char *calloc_errchk (int count, unsigned int size, char *errmess);
+  void make_equalized_list (int *histogram, SubrangeList *list, int low_entry, int high_entry, int pixel_area, int color_levels);
 
   /* if only one level, make map section */
   if( subrange->color_levels <= 1 ) {

@@ -107,7 +107,7 @@ int	press
 
 int		press_buffer_in
 (
-    byte	*buffer,	/* (in)  Place to put the characters.	*/
+    void	*buffer,	/* (in)  Place to put the characters.	*/
     int		length		/* (in)  The size of buffer.		*/
 )
 {
@@ -146,7 +146,7 @@ int		press_buffer_in
 
 int		press_buffer_out
 (
-    byte	*buffer,	/* (in)  Buffer to write.		*/
+    void	*buffer,	/* (in)  Buffer to write.		*/
     int		length		/* (in)  Number of characters to copy.	*/
 )
 {
@@ -183,7 +183,7 @@ int		press_buffer_out
 
 int		press_file_in
 (
-    byte	*buffer,	/* (in)  The buffer to fill.		*/
+    void	*buffer,	/* (in)  The buffer to fill.		*/
     int		length		/* (in)  Number of characters to get.	*/
 )
 {
@@ -219,7 +219,7 @@ int		press_file_in
 
 int		press_file_out
 (
-    byte	*buffer,	/* (in)  Buffer to write.		*/
+    void	*buffer,	/* (in)  Buffer to write.		*/
     int		length		/* (in)  Number of bytes to write.	*/
 )
 {

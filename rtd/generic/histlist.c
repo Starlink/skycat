@@ -25,7 +25,7 @@ static char SccsId[] = "%W%  %G%";
 #define HDEBUG
 #endif
 
-static int equalize_simply();
+static int equalize_simply (int *histogram, SubrangeList *histlist, int level, int average_area, int low_entry, int high_entry, int color_levels, int *shrink_level, int *stretch_level, int *end_area, int *min_area, int *max_area, int *min_stretch, int *max_shrink);
 #ifdef JIGGLE
   static void adjust_list();
 #endif
@@ -354,7 +354,7 @@ static void adjust_list ( stretch_this_entry, histogram, histlist,
      int *min_stretch, *max_shrink;
 {
   int level, j, neighbor_entry;
-  int equalize_simply();
+  int equalize_simply (int *histogram, SubrangeList *histlist, int level, int average_area, int low_entry, int high_entry, int color_levels, int *shrink_level, int *stretch_level, int *end_area, int *min_area, int *max_area, int *min_stretch, int *max_shrink);
 
   /* make an adjustment */
   if( stretch_this_entry ) {
